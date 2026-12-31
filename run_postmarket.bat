@@ -4,17 +4,31 @@ setlocal
 REM ——————————————————————————————————————————————
 REM  Navigate to ritual engine
 REM ——————————————————————————————————————————————
-cd /d C:\Users\aladi\Daily_Market_Ritual
+cd /d "%~dp0" || exit /b 1
 
 REM ——————————————————————————————————————————————
-REM  Activate environment
+REM  Use the project Python 3.15 environment
 REM ——————————————————————————————————————————————
-call .venv\Scripts\activate.bat
+set "PYTHON=%~dp0.venv\Scripts\python.exe"
+if not exist "%PYTHON%" (
+    echo Error: Python 3.15 environment not found at "%PYTHON%".
+    echo Create it with C:\Python315\python.exe -m venv .venv
+    exit /b 1
+)
+"%PYTHON%" -c "import sys; raise SystemExit(sys.version_info[:2] != (3, 15))" >nul 2>nul
+if errorlevel 1 (
+    echo Error: The project environment must use Python 3.15.
+    exit /b 1
+)
 
 REM ——————————————————————————————————————————————
 REM  Generate ritual (premarket or postmarket)
 REM ——————————————————————————————————————————————
-python market_ritual.py --postmarket
+"%PYTHON%" market_ritual.py --postmarket
+if errorlevel 1 (
+    echo Error: Market ritual generation failed.
+    exit /b 1
+)
 
 REM ——————————————————————————————————————————————
 REM  Update heartbeat for dashboard

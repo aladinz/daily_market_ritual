@@ -5,6 +5,7 @@
     
 .DESCRIPTION
     Runs market ritual, converts to JSON, and pushes to GitHub for dashboard update
+    Requires the project virtual environment to use Python 3.15.
     
 .PARAMETER Mode
     Specify 'premarket' or 'postmarket' (default: auto-detect)
@@ -30,15 +31,25 @@ Write-Host ""
 # Get current directory
 $scriptDir = $PSScriptRoot
 Set-Location $scriptDir
+$pythonExecutable = Join-Path $scriptDir '.venv\Scripts\python.exe'
+
+if (-not (Test-Path -LiteralPath $pythonExecutable -PathType Leaf)) {
+    throw "Python 3.15 environment not found at '$pythonExecutable'. Create it with C:\Python315\python.exe -m venv .venv."
+}
+
+$pythonVersion = & $pythonExecutable --version
+if ($LASTEXITCODE -ne 0 -or $pythonVersion -notmatch '^Python 3\.15(?:\.|$)') {
+    throw "Expected Python 3.15 at '$pythonExecutable', got '$pythonVersion'."
+}
 
 # Step 1: Run Market Ritual
 Write-Host "[1/4] Running market ritual..." -ForegroundColor Yellow
 
 try {
     if ($Mode -eq 'auto') {
-        & .\.venv\Scripts\python.exe market_ritual.py
+        & $pythonExecutable market_ritual.py
     } else {
-        & .\.venv\Scripts\python.exe market_ritual.py --$Mode
+        & $pythonExecutable market_ritual.py --$Mode
     }
     
     if ($LASTEXITCODE -ne 0) {
@@ -57,7 +68,7 @@ Write-Host ""
 Write-Host "[2/4] Converting to JSON..." -ForegroundColor Yellow
 
 try {
-    & .\.venv\Scripts\python.exe convert_to_json.py
+    & $pythonExecutable convert_to_json.py
     
     if ($LASTEXITCODE -ne 0) {
         throw "JSON conversion failed"
