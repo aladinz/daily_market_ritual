@@ -28,20 +28,18 @@ A production-ready Python system that auto-generates pre-market and post-market 
 
 ## 📦 Installation
 
+This project uses Python 3.15.
+
 1. Clone the repository:
 ```powershell
 git clone https://github.com/aladinz/daily_market_ritual.git
 cd daily_market_ritual
 ```
 
-2. Install dependencies:
+2. Create a Python 3.15 virtual environment and install dependencies:
 ```powershell
-pip install -r requirements.txt
-```
-
-Or with virtual environment:
-```powershell
-.venv\Scripts\python.exe -m pip install -r requirements.txt
+C:\Python315\python.exe -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
 ## 🚀 Usage
@@ -50,23 +48,23 @@ Or with virtual environment:
 
 **Auto-detect mode** (based on time):
 ```powershell
-python market_ritual.py
+.\.venv\Scripts\python.exe market_ritual.py
 ```
 
 **Pre-market mode** (before market open):
 ```powershell
-python market_ritual.py --premarket
+.\.venv\Scripts\python.exe market_ritual.py --premarket
 ```
 
 **Post-market mode** (after market close):
 ```powershell
-python market_ritual.py --postmarket
+.\.venv\Scripts\python.exe market_ritual.py --postmarket
 ```
 
 ### Convert to JSON for Dashboard
 
 ```powershell
-python convert_to_json.py
+.\.venv\Scripts\python.exe convert_to_json.py
 ```
 
 ### Update Dashboard (All-in-One)
@@ -105,7 +103,7 @@ https://aladinz.github.io/daily_market_ritual/dashboard/
 ### Local Testing
 ```powershell
 cd dashboard
-python -m http.server 8000
+..\.venv\Scripts\python.exe -m http.server 8000
 ```
 Then open: `http://localhost:8000`
 
